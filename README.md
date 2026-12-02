@@ -28,12 +28,9 @@ Patch paths are relative to the consumer's root and start `vendor/uams-web/patch
 
 None. Any patch added later is written against the pin, and patches apply in the order they are listed in `composer.json`; a later patch is cut against the output of the earlier ones, so none is reordered without re-cutting those after it.
 
-Retired when `antecedent/patchwork` `2.2.6` shipped their upstream fixes:
+The patches it carried before `2.2.6` are retired: that release ships both upstream fixes. The wiki's Patches page records each one, its upstream report and the fix.
 
-- **`patchwork-directory-wrapper.patch`**: Retain delegated directory wrappers. Fixed upstream by `antecedent/patchwork#235` (report `antecedent/patchwork#234`).
-- **`patchwork-internal-callback-line-numbers.patch`**: Keep the line breaks Patchwork removes from callback-taking internal calls. Fixed upstream by `antecedent/patchwork#233` (report `antecedent/patchwork#230`).
-
-A consumer adopts the release that moves the pin to `2.2.6` and drops any entry it lists for these two files. Removing the package from a consumer is the `upstream-patch-lifecycle` skill's job.
+A consumer adopts the release that moves the pin to `2.2.6` and drops any entry it lists for a retired patch file. Removing the package from a consumer is the `upstream-patch-lifecycle` skill's job.
 
 The [wiki](https://github.com/UAMS-Web/patches-patchwork/wiki) documents using the package and changing it.
 
@@ -49,7 +46,7 @@ Retiring both patches and moving the pin from `2.2.4` to `2.2.6`, within the ups
 
 ## Verifying the set
 
-With no patches there is nothing to apply. To confirm the retirement, both retired patch files reverse-apply cleanly to the `2.2.6` tag of `antecedent/patchwork` with `git apply -p1 -R --check` (read from this repository's history), and neither applies forward.
+With no patches there is nothing to apply. To confirm the retirement, each retired patch file reverse-applies cleanly to the `2.2.6` tag of `antecedent/patchwork` with `git apply -p1 -R --check` (read from this repository's history), and none applies forward.
 
 ## License
 
