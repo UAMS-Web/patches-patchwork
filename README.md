@@ -2,7 +2,7 @@
 
 Patches that UAMS-Web repositories apply to [`antecedent/patchwork`](https://github.com/antecedent/patchwork) with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches) 2.x. One package replaces the copies each repository carried, so a patch is changed once and retires everywhere in one release.
 
-This package pins `antecedent/patchwork` to exactly `2.2.4`. Every patch is written against that release.
+This package pins `antecedent/patchwork` to exactly `2.2.6`. It carries no patches: `2.2.6` ships the upstream fixes for both patches it carried, so both are retired.
 
 ## Install
 
@@ -26,14 +26,16 @@ Patch paths are relative to the consumer's root and start `vendor/uams-web/patch
 
 ## Patches
 
-Applied in this order, which is the order in `composer.json`. A later patch is cut against the output of the earlier ones, so none is reordered without re-cutting those after it.
+None. Any patch added later is written against the pin, and patches apply in the order they are listed in `composer.json`; a later patch is cut against the output of the earlier ones, so none is reordered without re-cutting those after it.
 
-- **`patchwork-directory-wrapper.patch`**: Retain delegated directory wrappers (temporary; see UAMS-Web/UAMSWP-Logo-List#82)
-- **`patchwork-internal-callback-line-numbers.patch`**: Keep the line breaks Patchwork removes from callback-taking internal calls so coverage lands on the right lines (temporary; see antecedent/patchwork#230)
+Retired when `antecedent/patchwork` `2.2.6` shipped their upstream fixes:
 
-Each description names the ticket that tracks the upstream fix, where there is one.
+- **`patchwork-directory-wrapper.patch`**: Retain delegated directory wrappers. Fixed upstream by `antecedent/patchwork#235` (report `antecedent/patchwork#234`).
+- **`patchwork-internal-callback-line-numbers.patch`**: Keep the line breaks Patchwork removes from callback-taking internal calls. Fixed upstream by `antecedent/patchwork#233` (report `antecedent/patchwork#230`).
 
-The [wiki](https://github.com/UAMS-Web/patches-patchwork/wiki) documents each patch, using the package and changing it.
+A consumer adopts the release that moves the pin to `2.2.6` and drops any entry it lists for these two files. Removing the package from a consumer is the `upstream-patch-lifecycle` skill's job.
+
+The [wiki](https://github.com/UAMS-Web/patches-patchwork/wiki) documents using the package and changing it.
 
 ## Versioning
 
@@ -43,9 +45,11 @@ The [wiki](https://github.com/UAMS-Web/patches-patchwork/wiki) documents each pa
 | A patch is added or retired, or the pin moves within the upstream major | minor |
 | The pin moves to a new upstream major | major |
 
+Retiring both patches and moving the pin from `2.2.4` to `2.2.6`, within the upstream major, is a minor release.
+
 ## Verifying the set
 
-Apply the 2 patches in order to the `2.2.4` tag of `antecedent/patchwork` with `git apply -p1`. Applying either patch a second time must fail.
+With no patches there is nothing to apply. To confirm the retirement, both retired patch files reverse-apply cleanly to the `2.2.6` tag of `antecedent/patchwork` with `git apply -p1 -R --check` (read from this repository's history), and neither applies forward.
 
 ## License
 

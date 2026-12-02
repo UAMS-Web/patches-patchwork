@@ -8,9 +8,9 @@ Written against v1.0.0.
 
 **Symptom:** the install reports that a patch could not be applied to `antecedent/patchwork`.
 
-**Cause:** every patch is cut against exactly `antecedent/patchwork` `2.2.4`. A different release of that package changes the lines the patch expects.
+**Cause:** every patch is cut against exactly `antecedent/patchwork` `2.2.6`, the package's pin. A different release of that package changes the lines the patch expects.
 
-**Fix:** pin the consumer to the package's own pin by letting this package's `require` resolve it, and do not override it in the consumer. To test a patch by hand, apply it to the `2.2.4` tag of `antecedent/patchwork` with `git apply -p1`.
+**Fix:** pin the consumer to the package's own pin by letting this package's `require` resolve it, and do not override it in the consumer. To test a patch by hand, apply it to the `2.2.6` tag of `antecedent/patchwork` with `git apply -p1`.
 
 ## The patches are not picked up from the package
 
