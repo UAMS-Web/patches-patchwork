@@ -1,4 +1,4 @@
-Written against v1.0.0.
+Written against v1.2.0.
 
 - [A patch does not apply](#a-patch-does-not-apply)
 - [The patches are not picked up from the package](#the-patches-are-not-picked-up-from-the-package)

@@ -1,4 +1,4 @@
-Written against v1.0.0.
+Written against v1.2.0.
 
 This page takes a consumer repository from nothing to a Composer install that applies the patches in this package. At the end, `vendor/antecedent/patchwork` carries every patch listed on [Patches](Patches.md).
 
