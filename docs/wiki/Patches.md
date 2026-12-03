@@ -1,4 +1,4 @@
-Written against v1.0.0.
+Written against v1.2.0.
 
 The package pins `antecedent/patchwork` to exactly `2.2.6` and carries no patches. A patch added later is cut against that pin and listed in `composer.json`; patches apply in the listed order, and a later patch is cut against the output of the earlier ones, so none is reordered without re-cutting those after it.
 
